@@ -12,3 +12,8 @@ export interface Book {
   year: number;
   cover: string;
 }
+
+export interface CartLine {
+  productId: string;
+  quantity: number;
+}

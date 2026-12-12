@@ -46,3 +46,14 @@ button.secondary { background: white; color: #245c43; }
 .product dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
 .product dd { margin: 0; }
 @media (max-width: 600px) { .filter-row, .product { grid-template-columns: 1fr; } .product .cover { height: 240px; } h1 { font-size: 28px; } }
+.add-button { width: 100%; margin-top: 8px; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+.product-actions { max-width: 320px; display: grid; gap: 12px; }
+.product-actions label { display: grid; gap: 6px; }
+.cart-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; margin-top: 24px; align-items: start; }
+.cart-line, .summary { background: white; border: 1px solid #dce1d8; border-radius: 12px; padding: 18px; }
+.cart-line { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(100px, auto); align-items: center; gap: 16px; margin-bottom: 12px; }
+.cart-line h2, .summary h2 { font-size: 20px; margin-top: 0; }
+.cart-line p { margin: 6px 0; }
+@media (max-width: 760px) { .cart-layout { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .cart-line { grid-template-columns: 1fr; } }

@@ -1,20 +1,26 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { books, genres } from '../storage/catalog';
 import { formatPrice } from '../domain/prices';
 import { filterBooks, readFilters } from '../domain/filters';
 import type { Book } from '../domain/types';
+import { useCart } from '../scenarios/CartContext';
 import { usePageTitle } from './usePageTitle';
 
 export function BookCover({ book }: { book: Book }) {
   return <div className="cover" style={{ backgroundColor: book.cover }}><span>{book.author}</span><strong>{book.title}</strong></div>;
 }
 function BookCard({ book }: { book: Book }) {
+  const { add, cart } = useCart();
+  const location = useLocation();
+  const quantity = cart.find(line => line.productId === book.id)?.quantity ?? 0;
+  const state = { catalogSearch: location.search };
   return <article className="book">
-    <Link to={`/product/${book.id}`} className="cover-link"><BookCover book={book} /></Link>
-    <div className="book-body"><small>{book.genres.join(' · ')}</small><h2><Link to={`/product/${book.id}`}>{book.title}</Link></h2><p>{book.author}</p>
+    <Link to={`/product/${book.id}`} state={state} className="cover-link"><BookCover book={book} /></Link>
+    <div className="book-body"><small>{book.genres.join(' · ')}</small><h2><Link to={`/product/${book.id}`} state={state}>{book.title}</Link></h2><p>{book.author}</p>
       <div className="book-bottom"><p>★ {book.rating.toFixed(1)}</p>
       <div className="price"><strong>{formatPrice(book.price)}</strong>{book.oldPrice !== null && <del>{formatPrice(book.oldPrice)}</del>}</div>
       <p className={book.inStock ? 'available' : 'unavailable'}>{book.inStock ? 'В наличии' : 'Нет в наличии'}</p>
+      {book.inStock && <button className="add-button" disabled={quantity >= 10} onClick={() => add(book, 1)}>{quantity >= 10 ? 'Максимум 10 шт.' : quantity ? `В корзине: ${quantity} · Добавить` : 'В корзину'}</button>}
       </div>
     </div>
   </article>;

@@ -21,3 +21,28 @@ del { color: #626963; }
 .available { color: #245c43; }
 .unavailable { color: #92502c; }
 @media (max-width: 480px) { .container { padding: 0 16px; } .catalog { grid-template-columns: 1fr; } .header { padding-top: 12px; padding-bottom: 12px; } }
+.cover { height: 240px; min-height: 0; gap: 12px; }
+.cover strong { font-size: 23px; line-height: 1.2; }
+.cover-link { display: block; text-decoration: none; }
+.book { display: flex; flex-direction: column; min-width: 0; }
+.book-body { display: flex; flex-direction: column; flex: 1; }
+.book h2 a { color: inherit; text-decoration: none; }
+.book h2 a:hover { text-decoration: underline; }
+.book-bottom { margin-top: auto; }
+.filters, .empty, .product { background: white; border: 1px solid #dce1d8; border-radius: 12px; padding: 20px; margin: 20px 0; }
+.filter-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.filter-row label { display: flex; flex-direction: column; gap: 6px; }
+input, select, button { font: inherit; }
+input:not([type=checkbox]), select { width: 100%; min-width: 0; padding: 10px; border: 1px solid #aeb9af; border-radius: 6px; background: white; color: inherit; }
+fieldset { border: 1px solid #dce1d8; border-radius: 6px; margin: 0 0 16px; padding: 12px; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.choices label { display: inline-flex; gap: 6px; align-items: center; }
+button { cursor: pointer; border: 1px solid #245c43; border-radius: 6px; padding: 8px 14px; background: #245c43; color: white; }
+button.secondary { background: white; color: #245c43; }
+:focus-visible { outline: 3px solid #b47732; outline-offset: 3px; }
+.product { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 24px; }
+.product h1 { margin-top: 0; }
+.product .cover { height: 340px; border-radius: 8px; }
+.product dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+.product dd { margin: 0; }
+@media (max-width: 600px) { .filter-row, .product { grid-template-columns: 1fr; } .product .cover { height: 240px; } h1 { font-size: 28px; } }

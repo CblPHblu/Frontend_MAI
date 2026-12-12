@@ -17,3 +17,16 @@ test('создаёт снимок цены и покупателя', () => { con
 test('не создаёт пустой заказ', () => expect(createOrder([], [book], customer, [], date)).toBeNull());
 test('не создаёт заказ с отсутствующим товаром', () => expect(createOrder(cart, [{ ...book, inStock: false }], customer, [], date)).toBeNull());
 test('повторный заказ получает новый номер', () => { const first = createOrder(cart, [book], customer, [], date); if (!first) throw new Error('Заказ не создан'); expect(createOrder(cart, [book], customer, [first], date)?.id).not.toBe(first.id); });
+
+test('имя не может состоять только из цифр', () => expect(validateCustomer({ ...form, name: '12345' }).name).toBeDefined());
+test('город должен содержать буквы, адрес может содержать цифры', () => {
+  expect(validateCustomer({ ...form, method: 'delivery', city: '123', address: '12' }).city).toBeDefined();
+  expect(validateCustomer({ ...form, method: 'delivery', city: 'Москва', address: '12' })).toEqual({});
+});
+test('изменение каталога не меняет снимок заказа', () => {
+  const order = createOrder(cart, [book], customer, [], date);
+  const changedBook = { ...book, price: 1200 };
+  expect(createOrder(cart, [changedBook], customer, [], date)?.total).toBe(2400);
+  expect(order?.total).toBe(1600);
+  expect(order?.lines[0].unitPrice).toBe(800);
+});

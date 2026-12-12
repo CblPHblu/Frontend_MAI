@@ -21,10 +21,11 @@ export function normalizePhone(phone: string): string | null {
 export function validateCustomer(form: CustomerForm): FormErrors {
   const errors: FormErrors = {};
   if (form.name.trim().length < 2 || form.name.trim().length > 60) errors.name = 'Введите имя от 2 до 60 символов.';
+  if (!errors.name && !/\p{L}/u.test(form.name)) errors.name = 'Имя должно содержать буквы.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = 'Введите корректный email.';
   if (!normalizePhone(form.phone)) errors.phone = 'Введите российский номер телефона.';
   if (form.method === 'delivery') {
-    if (!form.city.trim()) errors.city = 'Укажите город.';
+    if (!/\p{L}/u.test(form.city)) errors.city = 'Укажите название города.';
     if (!form.address.trim()) errors.address = 'Укажите адрес.';
   }
   if (form.comment.length > 300) errors.comment = 'Не более 300 символов.';

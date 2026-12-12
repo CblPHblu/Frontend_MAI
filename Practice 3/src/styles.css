@@ -33,7 +33,7 @@ del { color: #626963; }
 .filter-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .filter-row label { display: flex; flex-direction: column; gap: 6px; }
 input, select, button { font: inherit; }
-input:not([type=checkbox]), select { width: 100%; min-width: 0; padding: 10px; border: 1px solid #aeb9af; border-radius: 6px; background: white; color: inherit; }
+input:not([type=checkbox]):not([type=radio]), select { width: 100%; min-width: 0; padding: 10px; border: 1px solid #aeb9af; border-radius: 6px; background: white; color: inherit; }
 fieldset { border: 1px solid #dce1d8; border-radius: 6px; margin: 0 0 16px; padding: 12px; min-width: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 .choices label { display: inline-flex; gap: 6px; align-items: center; }
@@ -68,3 +68,11 @@ textarea { font: inherit; width: 100%; padding: 10px; border: 1px solid #aeb9af;
 [aria-invalid="true"] { border-color: #a32727 !important; }
 .order-card h2 { font-size: 20px; margin-top: 0; }
 .summary, .order-card { overflow-wrap: anywhere; }
+
+/* Узкие экраны и длинные названия. */
+.book h2, .cart-line h2, .product h1 { overflow-wrap: anywhere; }
+.cover-link:focus-visible { outline-offset: -4px; }
+@media (max-width: 480px) {
+  .quantity-controls { justify-content: flex-start; }
+  .checkout-form, .filters, .product { padding: 16px; }
+}

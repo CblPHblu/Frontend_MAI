@@ -10,7 +10,7 @@ export function BookCover({ book }: { book: Book }) {
   return <div className="cover" style={{ backgroundColor: book.cover }}><span>{book.author}</span><strong>{book.title}</strong></div>;
 }
 function BookCard({ book }: { book: Book }) {
-  const { add, cart } = useCart();
+  const { add, cart, decrease } = useCart();
   const location = useLocation();
   const quantity = cart.find(line => line.productId === book.id)?.quantity ?? 0;
   const state = { catalogSearch: location.search };
@@ -20,7 +20,7 @@ function BookCard({ book }: { book: Book }) {
       <div className="book-bottom"><p>★ {book.rating.toFixed(1)}</p>
       <div className="price"><strong>{formatPrice(book.price)}</strong>{book.oldPrice !== null && <del>{formatPrice(book.oldPrice)}</del>}</div>
       <p className={book.inStock ? 'available' : 'unavailable'}>{book.inStock ? 'В наличии' : 'Нет в наличии'}</p>
-      {book.inStock && <button className="add-button" disabled={quantity >= 10} onClick={() => add(book, 1)}>{quantity >= 10 ? 'Максимум 10 шт.' : quantity ? `В корзине: ${quantity} · Добавить` : 'В корзину'}</button>}
+      {quantity > 0 ? <div className="quantity-controls"><button className="secondary" aria-label={`Уменьшить количество: ${book.title}`} onClick={() => decrease(book.id)}>{quantity === 1 ? '🗑' : '−'}</button><span aria-live="polite">{quantity} шт.</span><button aria-label={`Добавить: ${book.title}`} disabled={!book.inStock || quantity >= 10} onClick={() => add(book, 1)}>+</button></div> : book.inStock && <button className="add-button" onClick={() => add(book, 1)}>В корзину</button>}
       </div>
     </div>
   </article>;

@@ -57,3 +57,14 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .cart-line p { margin: 6px 0; }
 @media (max-width: 760px) { .cart-layout { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .cart-line { grid-template-columns: 1fr; } }
+.header nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.quantity-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.quantity-controls button { min-width: 38px; padding: 6px 10px; }
+.button-link { display: inline-block; background: #245c43; color: white; border-radius: 6px; padding: 8px 14px; text-decoration: none; }
+.checkout-form, .order-card { background: white; border: 1px solid #dce1d8; border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+.form-field { display: grid; gap: 6px; margin-bottom: 16px; }
+textarea { font: inherit; width: 100%; padding: 10px; border: 1px solid #aeb9af; border-radius: 6px; resize: vertical; }
+.field-error { color: #a32727; }
+[aria-invalid="true"] { border-color: #a32727 !important; }
+.order-card h2 { font-size: 20px; margin-top: 0; }
+.summary, .order-card { overflow-wrap: anywhere; }

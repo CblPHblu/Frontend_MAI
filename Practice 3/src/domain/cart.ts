@@ -32,3 +32,7 @@ export function cartTotals(cart: CartLine[], books: readonly Book[]) {
     };
   }, { count: 0, subtotal: 0, discount: 0, payable: 0, blocked: false });
 }
+
+export function decreaseBook(cart: CartLine[], productId: string): CartLine[] {
+  return cart.flatMap(line => line.productId !== productId ? [line] : line.quantity > 1 ? [{ ...line, quantity: line.quantity - 1 }] : []);
+}
